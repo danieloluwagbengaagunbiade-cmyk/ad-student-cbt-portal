@@ -52,95 +52,143 @@ const questions = [
   {q:"Which of these is a farm management activity?",o:["Planning and record keeping","Watching films","Playing music","Painting houses"],a:0}
 ];
 
+
+const courseBanks = {
+  "AGR 101": questions,
+  "BIO 101": [
+    ["The basic unit of life is the",["Cell","Tissue","Organ","System"],0],
+    ["The control centre of a cell is the",["Ribosome","Nucleus","Vacuole","Membrane"],1],
+    ["Which organelle releases energy during respiration?",["Chloroplast","Mitochondrion","Golgi body","Nucleus"],1],
+    ["Photosynthesis mainly occurs in the",["Root","Flower","Leaf","Stem"],2],
+    ["Which blood cells transport oxygen?",["White cells","Red cells","Platelets","Plasma"],1],
+    ["The human heart has how many chambers?",["Two","Three","Four","Five"],2],
+    ["Which kingdom includes mushrooms?",["Animalia","Fungi","Plantae","Protista"],1],
+    ["The process by which organisms produce offspring is",["Respiration","Excretion","Reproduction","Nutrition"],2],
+    ["Which part of a plant absorbs water?",["Root hairs","Petal","Fruit","Seed coat"],0],
+    ["A group of similar cells performing a function is a",["Tissue","Organ","Population","Species"],0]
+  ],
+  "CHM 101": [
+    ["The smallest particle of an element that retains its properties is an",["Atom","Molecule","Ion","Compound"],0],
+    ["The chemical symbol for sodium is",["S","So","Na","N"],2],
+    ["A solution with pH 7 is",["Acidic","Neutral","Alkaline","Salty"],1],
+    ["The atomic number equals the number of",["Neutrons","Protons","Shells","Isotopes"],1],
+    ["Which gas supports combustion?",["Nitrogen","Oxygen","Carbon dioxide","Hydrogen"],1],
+    ["The formula for water is",["CO2","H2O","O2","NaCl"],1],
+    ["A positively charged ion is a",["Anion","Cation","Isotope","Radical"],1],
+    ["Which is a noble gas?",["Chlorine","Sodium","Argon","Sulfur"],2],
+    ["A covalent bond involves",["Sharing electrons","Transfer of protons","Sharing neutrons","Loss of nuclei"],0],
+    ["The mass number is the sum of",["Protons and neutrons","Protons and electrons","Electrons and shells","Neutrons and shells"],0]
+  ],
+  "PHY 101": [
+    ["The SI unit of force is the",["Joule","Watt","Newton","Pascal"],2],
+    ["The SI unit of electric current is the",["Volt","Ampere","Ohm","Coulomb"],1],
+    ["Speed is defined as",["Distance divided by time","Time divided by distance","Mass times acceleration","Force per area"],0],
+    ["The instrument used to measure temperature is a",["Barometer","Thermometer","Ammeter","Voltmeter"],1],
+    ["Which is a scalar quantity?",["Velocity","Force","Displacement","Mass"],3],
+    ["The acceleration due to gravity near Earth's surface is about",["9.8 m/s²","3 m/s²","20 m/s²"," zero"],0],
+    ["The SI unit of work is the",["Watt","Joule","Newton","Metre"],1],
+    ["A device that converts electrical energy to light is a",["Lamp","Motor","Generator","Transformer"],0],
+    ["The unit of frequency is",["Hertz","Tesla","Ohm","Kelvin"],0],
+    ["Newton's first law is also called the law of",["Gravitation","Inertia","Momentum","Action"],1]
+  ],
+  "MTH 101": [
+    ["The value of 7 × 8 is",["54","56","58","64"],1],
+    ["The square root of 144 is",["10","11","12","14"],2],
+    ["If x + 5 = 12, x equals",["5","6","7","8"],2],
+    ["The sum of angles in a triangle is",["90°","180°","270°","360°"],1],
+    ["The value of 2³ is",["6","8","9","12"],1],
+    ["A prime number has exactly how many positive factors?",["One","Two","Three","Four"],1],
+    ["The gradient of y = 3x + 2 is",["2","3","5","-3"],1],
+    ["The decimal 0.25 as a fraction is",["1/2","1/3","1/4","3/4"],2],
+    ["The perimeter of a square of side 4 cm is",["8 cm","12 cm","16 cm","20 cm"],2],
+    ["The mean of 2, 4 and 6 is",["3","4","5","6"],1]
+  ],
+  "GST 101": [
+    ["Communication is the process of",["Exchanging information","Avoiding people","Keeping silent","Memorising numbers"],0],
+    ["The receiver is the person who",["Creates noise","Gets the message","Writes the code","Chooses the channel"],1],
+    ["Which is a form of non-verbal communication?",["Gesture","Essay","Telephone call","Email"],0],
+    ["A library catalogue helps users to",["Locate resources","Cook food","Register voters","Repair books"],0],
+    ["Plagiarism means",["Acknowledging sources","Presenting another person's work as one's own","Summarising","Proofreading"],1],
+    ["A good study habit includes",["Regular revision","Last-minute cramming only","Skipping lectures","Avoiding notes"],0],
+    ["The main purpose of an introduction in an essay is to",["Introduce the topic","List references only","Repeat the conclusion","Give unrelated facts"],0],
+    ["Which is a primary source?",["Original interview","Textbook summary","Encyclopedia entry","Review article"],0],
+    ["Time management involves",["Planning how time is used","Delaying every task","Ignoring deadlines","Doing no scheduling"],0],
+    ["A bibliography is a list of",["Sources consulted","Exam questions","Class attendance","Personal opinions"],0]
+  ]
+};
+
 let current = 0;
 let answers = {};
 let timeLeft = 30 * 60;
 let timer;
+let activeCourse = "AGR 101";
+let activeQuestions = courseBanks[activeCourse];
 
-function startPractice() {
+function startPractice(course = "AGR 101") {
+  if (!courseBanks[course]) return;
+  activeCourse = course;
+  activeQuestions = courseBanks[course];
   current = 0;
   answers = {};
   timeLeft = 30 * 60;
-
   document.getElementById("courses").innerHTML = `
-    <h2>AGR 101 CBT Examination</h2>
-    <p>Answer all 50 questions. You have 30 minutes.</p>
+    <h2>${activeCourse} CBT Practice</h2>
+    <p>Answer all ${activeQuestions.length} questions. You have 30 minutes.</p>
     <h3 id="timer">30:00</h3>
     <div id="questionArea"></div>
-    <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:20px">
+    <div class="exam-controls">
       <button onclick="previousQuestion()">Previous</button>
       <button onclick="nextQuestion()">Next</button>
       <button onclick="submitExam()">Submit Exam</button>
     </div>
     <p id="progress"></p>
-  `;
-
+    <button onclick="showCourses()">Back to courses</button>`;
   showQuestion();
   clearInterval(timer);
   timer = setInterval(() => {
     timeLeft--;
     const display = document.getElementById("timer");
-    if (!display) return clearInterval(timer);
-    display.textContent =
-      Math.floor(timeLeft / 60) + ":" +
-      String(timeLeft % 60).padStart(2, "0");
-
-    if (timeLeft <= 0) {
-      submitExam();
-    }
+    if (!display) { clearInterval(timer); return; }
+    display.textContent = Math.floor(timeLeft / 60) + ":" + String(timeLeft % 60).padStart(2, "0");
+    if (timeLeft <= 0) submitExam();
   }, 1000);
 }
 
+function showCourses() {
+  clearInterval(timer);
+  document.getElementById("courses").innerHTML = `
+    <h2>Available FUOYE Courses</h2>
+    <div class="course-list">
+      ${Object.keys(courseBanks).map(course => `<button class="course" onclick="startPractice('${course}')">${course}<small>Start CBT</small></button>`).join("")}
+    </div>`;
+}
+
 function showQuestion() {
-  const q = questions[current];
+  const q = activeQuestions[current];
   document.getElementById("questionArea").innerHTML = `
-    <h3>Question ${current + 1} of ${questions.length}</h3>
-    <p><strong>${q.q}</strong></p>
-    ${q.o.map((option, i) => `
-      <label style="display:block;padding:12px;margin:8px 0;border:1px solid #ccc;border-radius:8px">
-        <input type="radio" name="answer" value="${i}"
-          ${answers[current] === i ? "checked" : ""}
-          onchange="saveAnswer(${i})">
+    <h3>Question ${current + 1} of ${activeQuestions.length}</h3>
+    <p><strong>${q.q || q[0]}</strong></p>
+    ${(q.o || q[1]).map((option, i) => `
+      <label class="answer-option">
+        <input type="radio" name="answer" value="${i}" ${answers[current] === i ? "checked" : ""} onchange="saveAnswer(${i})">
         ${String.fromCharCode(65+i)}. ${option}
-      </label>
-    `).join("")}
-  `;
-  document.getElementById("progress").textContent =
-    "Answered: " + Object.keys(answers).length + " / 50";
+      </label>`).join("")}`;
+  document.getElementById("progress").textContent = "Answered: " + Object.keys(answers).length + " / " + activeQuestions.length;
 }
-
-function saveAnswer(value) {
-  answers[current] = value;
-  showQuestion();
-}
-
-function nextQuestion() {
-  if (current < questions.length - 1) {
-    current++;
-    showQuestion();
-  }
-}
-
-function previousQuestion() {
-  if (current > 0) {
-    current--;
-    showQuestion();
-  }
-}
+function saveAnswer(value) { answers[current] = value; showQuestion(); }
+function nextQuestion() { if (current < activeQuestions.length - 1) { current++; showQuestion(); } }
+function previousQuestion() { if (current > 0) { current--; showQuestion(); } }
 
 function submitExam() {
   clearInterval(timer);
   let score = 0;
-  questions.forEach((q, i) => {
-    if (answers[i] === q.a) score++;
-  });
-
+  activeQuestions.forEach((q, i) => { if (answers[i] === (q.a ?? q[2])) score++; });
+  const total = activeQuestions.length;
   document.getElementById("courses").innerHTML = `
-    <h2>Examination Completed!</h2>
-    <h1>${score} / 50</h1>
-    <p>Your percentage: ${score * 2}%</p>
+    <h2>${activeCourse} Examination Completed!</h2>
+    <h1>${score} / ${total}</h1>
+    <p>Your percentage: ${Math.round(score / total * 100)}%</p>
     <p>Correct answers: ${score}</p>
-    <p>Wrong or unanswered: ${50 - score}</p>
-    <button onclick="location.reload()">Return Home</button>
-  `;
+    <p>Wrong or unanswered: ${total - score}</p>
+    <button onclick="showCourses()">Choose another course</button>`;
 }

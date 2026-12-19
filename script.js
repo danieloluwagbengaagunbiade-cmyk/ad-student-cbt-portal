@@ -117,6 +117,43 @@ const courseBanks = {
   ]
 };
 
+// Additional B.Agric 100 Level First Semester courses.
+// Practical courses reuse their related theory topics for initial practice.
+Object.assign(courseBanks, {
+  "GST 103": [
+    ["Which library section usually houses books for loan?",["Circulation section","Cafeteria","Laboratory","Registry"],0],
+    ["A catalogue helps a library user to",["Locate information resources","Repair computers","Register courses","Print certificates"],0],
+    ["ICT stands for",["Information and Communication Technology","Internet Computer Training","Integrated Course Test","Information Control Technique"],0],
+    ["Which is a reliable academic information source?",["Peer-reviewed journal","Anonymous rumour","Unverified social post","Advertisement only"],0],
+    ["Plagiarism is",["Using another person's work without proper acknowledgement","Reading a textbook","Taking notes","Writing a summary"],0]
+  ],
+  "BIO 107": courseBanks["BIO 101"],
+  "CHM 107": courseBanks["CHM 101"],
+  "MTH 105": courseBanks["MTH 101"],
+  "PHY 107": courseBanks["PHY 101"],
+  "FUOYE-ENT 101": [
+    ["An entrepreneur is someone who",["Identifies opportunities and organises a business","Only works for government","Avoids all risks","Never makes decisions"],0],
+    ["A business plan is used to",["Guide a business and communicate its goals","Replace all employees","Guarantee profit","Avoid customers"],0],
+    ["Market research helps an entrepreneur understand",["Customers and competitors","Only the weather","The school timetable","The national anthem"],0],
+    ["Capital in business refers to",["Resources used to start and operate a business","Only the business name","A customer complaint","A sales slogan"],0],
+    ["Innovation means",["Introducing a new or improved idea","Repeating errors","Avoiding change","Closing a business"],0]
+  ],
+  "FUOYE-AGG 101": [
+    ["A computer is an electronic device that",["Accepts, processes, stores and outputs data","Only prints paper","Only makes phone calls","Produces electricity"],0],
+    ["Which component is commonly called the brain of the computer?",["CPU","Monitor","Keyboard","Mouse"],0],
+    ["Which of these is an input device?",["Keyboard","Monitor","Speaker","Projector"],0],
+    ["Which application is mainly used for word processing?",["Microsoft Word","Calculator","Paint only","Media Player"],0],
+    ["The internet is",["A global network of connected computers","A single computer","A type of printer","An operating system"],0]
+  ],
+  "COS 101": [
+    ["Which of these is an example of an operating system?",["Windows","Microsoft Word","Google Search","PowerPoint"],0],
+    ["Which device is used to point and select items on a computer screen?",["Mouse","Speaker","Printer","Scanner"],0],
+    ["A strong password should",["Be difficult to guess","Contain only your first name","Be shared publicly","Be the word password"],0],
+    ["Which of these is a web browser?",["Google Chrome","Microsoft Excel","Windows Explorer","Calculator"],0],
+    ["Data becomes information when it is",["Processed into a meaningful form","Deleted","Hidden","Printed without context"],0]
+  ]
+});
+
 let current = 0;
 let answers = {};
 let timeLeft = 30 * 60;

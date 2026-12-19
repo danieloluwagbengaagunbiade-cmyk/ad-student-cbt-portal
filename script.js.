@@ -1,0 +1,15 @@
+
+function startPractice() {
+  alert("Welcome to AD Student CBT Portal!");
+
+  const course = prompt(
+    "Enter your course code (e.g. AGR 101):"
+  );
+
+  if (course && course.trim() !== "") {
+    alert(
+      "You selected " + course +
+      ". CBT practice will be available soon!"
+    );
+  }
+}

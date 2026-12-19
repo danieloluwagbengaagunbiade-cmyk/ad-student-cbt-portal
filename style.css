@@ -134,3 +134,34 @@ footer {
     font-size: 13px;
   }
 }
+
+
+.course-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
+  gap: 12px;
+}
+.course {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  background: #ffffff;
+  color: #102a56;
+  border: 2px solid #d8e2f0;
+  border-radius: 10px;
+  padding: 18px 10px;
+  font-size: 18px;
+}
+.course small { font-size: 12px; font-weight: normal; }
+.answer-option {
+  display: block;
+  padding: 12px;
+  margin: 8px 0;
+  border: 1px solid #ccd5e2;
+  border-radius: 8px;
+  background: #fff;
+}
+.answer-option input { margin-right: 8px; }
+.exam-controls { display:flex; gap:10px; flex-wrap:wrap; margin:20px 0; }
+#questionArea { background:#fff; padding:18px; border-radius:10px; margin-top:15px; }

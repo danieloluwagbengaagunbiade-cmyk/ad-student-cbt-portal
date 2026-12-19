@@ -190,5 +190,26 @@ function submitExam() {
     <p>Your percentage: ${Math.round(score / total * 100)}%</p>
     <p>Correct answers: ${score}</p>
     <p>Wrong or unanswered: ${total - score}</p>
+    <button onclick="reviewAnswers()">Review Answers</button>
     <button onclick="showCourses()">Choose another course</button>`;
+}
+
+function reviewAnswers() {
+  let html = `<h2>${activeCourse} Answer Review</h2>`;
+  activeQuestions.forEach((q, i) => {
+    const question = q.q || q[0];
+    const options = q.o || q[1];
+    const correct = q.a ?? q[2];
+    const selected = answers[i];
+    html += `
+      <section class="answer-review">
+        <h3>Question ${i + 1}</h3>
+        <p><strong>${question}</strong></p>
+        <p>Your answer: ${selected === undefined ? "Not answered" : String.fromCharCode(65 + selected) + ". " + options[selected]}</p>
+        <p>Correct answer: <strong>${String.fromCharCode(65 + correct)}. ${options[correct]}</strong></p>
+        <p>${selected === correct ? "Correct" : "Incorrect"}</p>
+      </section>`;
+  });
+  document.getElementById("courses").innerHTML = html +
+    `<button onclick="showCourses()">Back to courses</button>`;
 }

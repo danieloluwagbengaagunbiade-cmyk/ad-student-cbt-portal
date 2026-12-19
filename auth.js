@@ -2,10 +2,15 @@
 document.body.insertAdjacentHTML("afterbegin", `
   <section id="student-auth" style="max-width:400px;margin:30px auto;padding:20px;background:white;border-radius:12px;box-shadow:0 2px 12px #ccc;font-family:Arial">
     <h2 id="auth-title">Student Registration</h2>
+
     <input id="full-name" placeholder="Full Name" style="width:100%;padding:12px;margin:8px 0;box-sizing:border-box">
+
     <input id="student-email" type="email" placeholder="Email Address" style="width:100%;padding:12px;margin:8px 0;box-sizing:border-box">
+
     <input id="student-password" type="password" placeholder="Password" style="width:100%;padding:12px;margin:8px 0;box-sizing:border-box">
+
     <button id="auth-submit" style="width:100%;padding:13px;background:#0759c7;color:white;border:0;border-radius:6px">Register</button>
+
     <p id="auth-message"></p>
     <p id="auth-switch" style="cursor:pointer;color:#0759c7">Already registered? Login</p>
   </section>
@@ -13,7 +18,8 @@ document.body.insertAdjacentHTML("afterbegin", `
   <section id="student-dashboard" style="display:none;max-width:600px;margin:25px auto;padding:25px;background:#eaf3ff;border-radius:12px;font-family:Arial">
     <h2>Welcome to AD Student CBT Portal!</h2>
     <p id="student-welcome"></p>
-    <p>Your account is ready. Choose a course below to start practising.</p>
+    <h3>Your student account is active.</h3>
+    <p>You can now access your practice courses below.</p>
     <button id="student-logout" style="padding:12px 25px;background:#d93025;color:white;border:0;border-radius:6px">Logout</button>
   </section>
 `);
@@ -35,18 +41,26 @@ function showDashboard(user) {
   dashboard.style.display = "block";
 
   const name = user.user_metadata?.full_name || user.email;
+
   document.getElementById("student-welcome").textContent =
     `Hello, ${name}! You are logged in as ${user.email}.`;
 }
 
 switchButton.onclick = () => {
   registerMode = !registerMode;
-  title.textContent = registerMode ? "Student Registration" : "Student Login";
+
+  title.textContent = registerMode
+    ? "Student Registration"
+    : "Student Login";
+
   nameInput.style.display = registerMode ? "block" : "none";
+
   submitButton.textContent = registerMode ? "Register" : "Login";
+
   switchButton.textContent = registerMode
     ? "Already registered? Login"
     : "New student? Register";
+
   message.textContent = "";
 };
 
@@ -78,13 +92,13 @@ submitButton.onclick = async () => {
 
       message.textContent = data.session
         ? "Registration successful!"
-        : "Check your email to confirm registration, then log in.";
-
+        : "Check your email to confirm your account.";
     } else {
-      const { data, error } = await supabaseClient.auth.signInWithPassword({
-        email,
-        password
-      });
+      const { data, error } =
+        await supabaseClient.auth.signInWithPassword({
+          email,
+          password
+        });
 
       if (error) throw error;
 
@@ -101,12 +115,16 @@ document.getElementById("student-logout").onclick = async () => {
   const { error } = await supabaseClient.auth.signOut();
 
   if (error) {
-    alert(error.message);
+    message.textContent = error.message;
     return;
   }
 
   dashboard.style.display = "none";
   authBox.style.display = "block";
+  registerMode = false;
+  title.textContent = "Student Login";
+  nameInput.style.display = "none";
+  submitButton.textContent = "Login";
   message.textContent = "You have logged out.";
 };
 

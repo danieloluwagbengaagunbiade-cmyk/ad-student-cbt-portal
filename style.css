@@ -1,0 +1,116 @@
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: #f4f7fc;
+  color: #222;
+}
+
+header {
+  background: #082b59;
+  color: white;
+  text-align: center;
+  padding: 30px 15px;
+}
+
+header h2 {
+  margin-bottom: 10px;
+}
+
+nav {
+  background: #064b91;
+  padding: 15px;
+  text-align: center;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  margin: 0 15px;
+  font-weight: bold;
+}
+
+.welcome {
+  background: white;
+  margin: 30px auto;
+  padding: 45px 20px;
+  max-width: 900px;
+  text-align: center;
+  border-radius: 12px;
+}
+
+.welcome h1 {
+  color: #082b59;
+  margin-bottom: 15px;
+}
+
+.welcome p {
+  margin-bottom: 20px;
+}
+
+button {
+  background: #0875d1;
+  color: white;
+  padding: 13px 25px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 16px;
+}
+
+button:hover {
+  background: #064b91;
+}
+
+#courses, #about {
+  max-width: 900px;
+  margin: 30px auto;
+  padding: 25px;
+}
+
+#courses h2, #about h2 {
+  margin-bottom: 20px;
+  color: #082b59;
+}
+
+.course-list {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 15px;
+}
+
+.course {
+  background: white;
+  padding: 25px;
+  text-align: center;
+  border-radius: 8px;
+  font-weight: bold;
+  box-shadow: 0 2px 8px #ddd;
+}
+
+footer {
+  background: #082b59;
+  color: white;
+  text-align: center;
+  padding: 20px;
+  margin-top: 30px;
+}
+
+@media (max-width: 600px) {
+  .course-list {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  nav a {
+    margin: 0 8px;
+  }
+
+  .welcome h1 {
+    font-size: 25px;
+  }
+}

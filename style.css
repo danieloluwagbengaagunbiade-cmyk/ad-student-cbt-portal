@@ -85,11 +85,15 @@ section h2 {
   color: #102a56;
 }
 
-.course-container,
-#courses {
+.course-container {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
   gap: 18px;
+}
+
+/* Keep the exam screen in normal document flow so questions remain visible. */
+#courses {
+  display: block;
 }
 
 .course-card {

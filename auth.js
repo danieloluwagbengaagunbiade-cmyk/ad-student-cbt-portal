@@ -1,77 +1,120 @@
 
 document.body.insertAdjacentHTML("afterbegin", `
-  <section id="student-auth" style="max-width:400px;margin:30px auto;padding:20px;background:white;border-radius:12px;box-shadow:0 2px 12px #ccc;font-family:Arial">
-    <h2 id="auth-title">Student Registration</h2>
-    <input id="full-name" placeholder="Full Name" style="width:100%;padding:12px;margin:8px 0;box-sizing:border-box">
-    <input id="student-email" type="email" placeholder="Email Address" style="width:100%;padding:12px;margin:8px 0;box-sizing:border-box">
-    <input id="student-password" type="password" placeholder="Password" style="width:100%;padding:12px;margin:8px 0;box-sizing:border-box">
-    <button id="auth-submit" style="width:100%;padding:13px;background:#0759c7;color:white;border:0;border-radius:6px">Register</button>
-    <p id="auth-message"></p>
-    <p id="auth-switch" style="cursor:pointer;color:#0759c7">Already registered? Login</p>
-  </section>
+<style>
+#student-gate {
+  position: fixed;
+  inset: 0;
+  z-index: 999999;
+  background: #f4f6fb;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  font-family: Arial, sans-serif;
+}
+#student-card {
+  background: white;
+  padding: 25px;
+  border-radius: 12px;
+  width: 100%;
+  max-width: 400px;
+  box-shadow: 0 3px 15px #0002;
+}
+#student-card input {
+  width: 100%;
+  padding: 13px;
+  margin: 8px 0;
+  box-sizing: border-box;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+}
+#student-card button {
+  width: 100%;
+  padding: 13px;
+  margin-top: 10px;
+  background: #087443;
+  color: white;
+  border: 0;
+  border-radius: 6px;
+  font-weight: bold;
+}
+#student-card p { text-align: center; }
+#student-card a { color: #087443; }
+#auth-message { color: #b00020; }
+</style>
 
-  <section id="student-dashboard" style="display:none;max-width:600px;margin:25px auto;padding:25px;background:#eaf3ff;border-radius:12px;font-family:Arial">
-    <h2>AD Student CBT Dashboard</h2>
-    <h3 id="student-welcome"></h3>
-    <p>Your account is active. Choose a course below to practise.</p>
-    <button id="student-logout" style="padding:12px 25px;background:#d93025;color:white;border:0;border-radius:6px">Logout</button>
-  </section>
+<div id="student-gate">
+  <div id="student-card">
+    <h2>AD Student CBT Portal</h2>
+    <div id="auth-form">
+      <h3 id="form-heading">Student Login</h3>
+      <input id="student-name" placeholder="Full name" style="display:none">
+      <input id="student-email" type="email" placeholder="Email address">
+      <input id="student-password" type="password" placeholder="Password">
+      <button id="auth-submit">Login</button>
+      <p><a href="#" id="auth-switch">Create an account</a></p>
+    </div>
+    <div id="student-dashboard" style="display:none">
+      <h3>Welcome!</h3>
+      <p id="welcome-name"></p>
+      <p>You have logged in successfully.</p>
+      <button id="enter-exam">Continue to courses</button>
+      <button id="logout-button">Logout</button>
+    </div>
+    <p id="auth-message"></p>
+  </div>
+</div>
 `);
 
-const authBox = document.getElementById("student-auth");
+const gate = document.getElementById("student-gate");
+const authForm = document.getElementById("auth-form");
 const dashboard = document.getElementById("student-dashboard");
-const mainContent = document.querySelector("main");
-const footer = document.querySelector("footer");
-
-if (mainContent) mainContent.style.display = "none";
-if (footer) footer.style.display = "none";
-const mainContent = document.querySelector("main");
-const footer = document.querySelector("footer");
-
-let registerMode = true;
-
-if (mainContent) mainContent.style.display = "none";
-if (footer) footer.style.display = "none";
-
-const title = document.getElementById("auth-title");
-const nameInput = document.getElementById("full-name");
+const nameInput = document.getElementById("student-name");
 const emailInput = document.getElementById("student-email");
 const passwordInput = document.getElementById("student-password");
-const submitButton = document.getElementById("auth-submit");
 const message = document.getElementById("auth-message");
-const switchButton = document.getElementById("auth-switch");
+const mainContent = document.querySelector("main");
+const footer = document.querySelector("footer");
+
+if (mainContent) mainContent.style.display = "none";
+if (footer) footer.style.display = "none";
+
+let registerMode = false;
 
 function showDashboard(user) {
-  if (mainContent) mainContent.style.display = "block";
-if (footer) footer.style.display = "block";
-  authBox.style.display = "none";
+  authForm.style.display = "none";
   dashboard.style.display = "block";
-
-  if (mainContent) mainContent.style.display = "block";
-  if (footer) footer.style.display = "block";
-
-  const name = user.user_metadata?.full_name || user.email;
-  document.getElementById("student-welcome").textContent =
-    `Welcome, ${name}!`;
+  document.getElementById("welcome-name").textContent =
+    user.user_metadata?.full_name || user.email || "Student";
+  message.textContent = "";
 }
 
-switchButton.onclick = () => {
+function showLogin() {
+  dashboard.style.display = "none";
+  authForm.style.display = "block";
+  gate.style.display = "flex";
+}
+
+document.getElementById("auth-switch").onclick = function(event) {
+  event.preventDefault();
   registerMode = !registerMode;
-  title.textContent = registerMode ? "Student Registration" : "Student Login";
   nameInput.style.display = registerMode ? "block" : "none";
-  submitButton.textContent = registerMode ? "Register" : "Login";
-  switchButton.textContent = registerMode
-    ? "Already registered? Login"
-    : "New student? Register";
+  document.getElementById("form-heading").textContent =
+    registerMode ? "Student Registration" : "Student Login";
+  document.getElementById("auth-submit").textContent =
+    registerMode ? "Register" : "Login";
+  this.textContent = registerMode ? "Already have an account? Login" : "Create an account";
   message.textContent = "";
 };
 
-submitButton.onclick = async () => {
-  const name = nameInput.value.trim();
+document.getElementById("auth-submit").onclick = async function() {
   const email = emailInput.value.trim();
   const password = passwordInput.value;
+  const fullName = nameInput.value.trim();
 
-  if (!email || !password || (registerMode && !name)) {
+  message.textContent = "";
+
+  if (!email || !password || (registerMode && !fullName)) {
     message.textContent = "Please fill in all required fields.";
     return;
   }
@@ -81,8 +124,8 @@ submitButton.onclick = async () => {
     return;
   }
 
-  submitButton.disabled = true;
-  message.textContent = "Please wait...";
+  this.disabled = true;
+  this.textContent = "Please wait...";
 
   try {
     if (registerMode) {
@@ -90,50 +133,47 @@ submitButton.onclick = async () => {
         email,
         password,
         options: {
-          emailRedirectTo: "https://danieloluwagbengaagunbiade-cmyk.github.io/ad-student-cbt-portal/",
-          data: { full_name: name }
+          data: { full_name: fullName },
+          emailRedirectTo: "https://danieloluwagbengaagunbiade-cmyk.github.io/ad-student-cbt-portal/"
         }
       });
 
       if (error) throw error;
 
-      message.textContent = data.session
-        ? "Registration successful! You can now log in."
-        : "Check your email to confirm your account.";
+      if (data.session) {
+        showDashboard(data.user);
+      } else {
+        message.textContent = "Registration successful. Confirm your email, then log in.";
+      }
     } else {
-      const { data, error } =
-        await supabaseClient.auth.signInWithPassword({ email, password });
+      const { data, error } = await supabaseClient.auth.signInWithPassword({
+        email,
+        password
+      });
 
       if (error) throw error;
-
       showDashboard(data.user);
     }
   } catch (error) {
     message.textContent = error.message;
   } finally {
-    submitButton.disabled = false;
+    this.disabled = false;
+    this.textContent = registerMode ? "Register" : "Login";
   }
 };
 
-document.getElementById("student-logout").onclick = async () => {
-  const { error } = await supabaseClient.auth.signOut();
+document.getElementById("enter-exam").onclick = function() {
+  gate.style.display = "none";
+  if (mainContent) mainContent.style.display = "block";
+  if (footer) footer.style.display = "block";
+};
 
-  if (error) {
-    message.textContent = error.message;
-    return;
-  }
-
-  dashboard.style.display = "none";if (mainContent) mainContent.style.display = "none";
-if (footer) footer.style.display = "none";
-  authBox.style.display = "block";
+document.getElementById("logout-button").onclick = async function() {
+  await supabaseClient.auth.signOut();
   if (mainContent) mainContent.style.display = "none";
   if (footer) footer.style.display = "none";
-
-  registerMode = false;
-  title.textContent = "Student Login";
-  nameInput.style.display = "none";
-  submitButton.textContent = "Login";
-  message.textContent = "You have logged out.";
+  gate.style.display = "flex";
+  showLogin();
 };
 
 async function checkExistingSession() {
@@ -141,7 +181,13 @@ async function checkExistingSession() {
 
   if (!error && data.session) {
     showDashboard(data.session.user);
+  } else {
+    showLogin();
   }
 }
 
-checkExistingSession();
+if (typeof supabaseClient !== "undefined") {
+  checkExistingSession();
+} else {
+  message.textContent = "Connection setup error. Please refresh the page.";
+}

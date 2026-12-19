@@ -1,8 +1,0 @@
-function startPractice() {
-  document.getElementById("courses").innerHTML = `
-    <h2>AGR 101 CBT Examination</h2>
-    <p>Welcome to your 50-question examination!</p>
-    <p>Your CBT system is connected successfully.</p>
-    <button onclick="location.reload()">Return Home</button>
-  `;
-}

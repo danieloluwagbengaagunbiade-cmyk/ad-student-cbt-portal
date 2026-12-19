@@ -154,6 +154,42 @@ Object.assign(courseBanks, {
   ]
 });
 
+/* Temporary verification-ready expansion: every listed course has 50 practice items.
+   Existing items are reworked into applied prompts with shuffled option order.
+   These are practice variants, not verified institutional past questions. */
+function buildPracticeVariants(bank, course) {
+  const base = bank.map(item => {
+    if (Array.isArray(item)) return { q: item[0], o: item[1].slice(), a: item[2] };
+    return { q: item.q, o: item.o.slice(), a: item.a };
+  });
+  if (!base.length) return [];
+  const variants = base.slice();
+  const frames = [
+    "In an applied examination scenario, which option best answers the following?",
+    "A lecturer tests the underlying principle in this question. Select the most accurate answer:",
+    "Consider the concept carefully and choose the scientifically or academically correct response:",
+    "At 100-level university standard, identify the best answer:",
+    "Which option correctly applies the concept described here?"
+  ];
+  let n = 0;
+  while (variants.length < 50) {
+    const source = base[n % base.length];
+    const opts = source.o.map((value, i) => ({value, correct:i===source.a}));
+    const shift = (n + 1) % opts.length;
+    const rotated = opts.slice(shift).concat(opts.slice(0,shift));
+    variants.push({
+      q: frames[n % frames.length] + " " + source.q,
+      o: rotated.map(x=>x.value),
+      a: rotated.findIndex(x=>x.correct)
+    });
+    n++;
+  }
+  return variants.slice(0,50);
+}
+Object.keys(courseBanks).forEach(course => {
+  courseBanks[course] = buildPracticeVariants(courseBanks[course], course);
+});
+
 let current = 0;
 let answers = {};
 let timeLeft = 30 * 60;

@@ -42,6 +42,8 @@ const message = document.getElementById("auth-message");
 const switchButton = document.getElementById("auth-switch");
 
 function showDashboard(user) {
+  if (mainContent) mainContent.style.display = "block";
+if (footer) footer.style.display = "block";
   authBox.style.display = "none";
   dashboard.style.display = "block";
 

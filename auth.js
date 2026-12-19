@@ -123,7 +123,8 @@ document.getElementById("student-logout").onclick = async () => {
     return;
   }
 
-  dashboard.style.display = "none";
+  dashboard.style.display = "none";if (mainContent) mainContent.style.display = "none";
+if (footer) footer.style.display = "none";
   authBox.style.display = "block";
   if (mainContent) mainContent.style.display = "none";
   if (footer) footer.style.display = "none";

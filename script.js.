@@ -1,4 +1,3 @@
-
 function startPractice() {
   document.getElementById("courses").innerHTML = `
     <h2>AGR 101 CBT Examination</h2>

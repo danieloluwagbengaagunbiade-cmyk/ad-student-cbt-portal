@@ -7,94 +7,113 @@
 
 body {
   font-family: Arial, sans-serif;
-  background: #f4f7fc;
-  color: #222;
+  background: #f3f6fb;
+  color: #172033;
+  line-height: 1.6;
 }
 
 header {
-  background: #082b59;
+  background: #102a56;
   color: white;
+  padding: 20px;
   text-align: center;
-  padding: 30px 15px;
 }
 
-header h2 {
-  margin-bottom: 10px;
+header h1 {
+  font-size: 25px;
+  margin-bottom: 5px;
 }
 
 nav {
-  background: #064b91;
-  padding: 15px;
+  background: #173b72;
+  padding: 12px;
   text-align: center;
 }
 
 nav a {
   color: white;
   text-decoration: none;
-  margin: 0 15px;
+  margin: 0 12px;
   font-weight: bold;
 }
 
-.welcome {
-  background: white;
-  margin: 30px auto;
-  padding: 45px 20px;
-  max-width: 900px;
+nav a:hover {
+  color: #ffcf55;
+}
+
+.hero {
+  background: linear-gradient(135deg, #102a56, #2876c7);
+  color: white;
   text-align: center;
-  border-radius: 12px;
+  padding: 65px 20px;
 }
 
-.welcome h1 {
-  color: #082b59;
-  margin-bottom: 15px;
+.hero h2 {
+  font-size: 32px;
+  margin-bottom: 12px;
 }
 
-.welcome p {
-  margin-bottom: 20px;
+.hero p {
+  max-width: 600px;
+  margin: 0 auto 22px;
 }
 
 button {
-  background: #0875d1;
-  color: white;
-  padding: 13px 25px;
+  background: #f4b400;
+  color: #172033;
   border: none;
-  border-radius: 6px;
-  cursor: pointer;
+  padding: 13px 24px;
+  border-radius: 7px;
   font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
 }
 
 button:hover {
-  background: #064b91;
+  background: #ffd45c;
 }
 
-#courses, #about {
-  max-width: 900px;
-  margin: 30px auto;
-  padding: 25px;
+section {
+  padding: 35px 20px;
+  max-width: 1100px;
+  margin: auto;
 }
 
-#courses h2, #about h2 {
-  margin-bottom: 20px;
-  color: #082b59;
+section h2 {
+  text-align: center;
+  margin-bottom: 25px;
+  color: #102a56;
 }
 
-.course-list {
+.course-container,
+#courses {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 15px;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 18px;
 }
 
-.course {
+.course-card {
   background: white;
   padding: 25px;
+  border-radius: 12px;
+  box-shadow: 0 3px 12px rgba(0,0,0,0.08);
   text-align: center;
-  border-radius: 8px;
-  font-weight: bold;
-  box-shadow: 0 2px 8px #ddd;
+}
+
+.course-card h3 {
+  color: #1764ad;
+  margin-bottom: 10px;
+}
+
+.about {
+  text-align: center;
+  background: white;
+  border-radius: 12px;
+  padding: 30px;
 }
 
 footer {
-  background: #082b59;
+  background: #102a56;
   color: white;
   text-align: center;
   padding: 20px;
@@ -102,15 +121,16 @@ footer {
 }
 
 @media (max-width: 600px) {
-  .course-list {
-    grid-template-columns: repeat(2, 1fr);
+  header h1 {
+    font-size: 21px;
+  }
+
+  .hero h2 {
+    font-size: 25px;
   }
 
   nav a {
-    margin: 0 8px;
-  }
-
-  .welcome h1 {
-    font-size: 25px;
+    margin: 0 6px;
+    font-size: 13px;
   }
 }

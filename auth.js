@@ -23,6 +23,11 @@ const dashboard = document.getElementById("student-dashboard");
 const mainContent = document.querySelector("main");
 const footer = document.querySelector("footer");
 
+if (mainContent) mainContent.style.display = "none";
+if (footer) footer.style.display = "none";
+const mainContent = document.querySelector("main");
+const footer = document.querySelector("footer");
+
 let registerMode = true;
 
 if (mainContent) mainContent.style.display = "none";

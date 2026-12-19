@@ -1,122 +1,78 @@
 
-function studentEmail(type, number) {
-  const id = number.trim().toLowerCase().replace(/[^a-z0-9]/g, "");
-  const prefix = type === "Matric Number" ? "matric" : "jamb";
-  return `${prefix}.${id}@students.adcbt.invalid`;
-}
-
 document.body.insertAdjacentHTML("afterbegin", `
-<section id="studentAuth" style="max-width:450px;margin:30px auto;padding:20px;background:white;border-radius:12px;box-shadow:0 2px 12px #ddd">
-  <h2 style="text-align:center">AD Student CBT Portal</h2>
-  <h3 id="authTitle">Student Registration</h3>
-
-  <div id="registerFields">
-    <input id="fullName" placeholder="Full Name" style="width:100%;padding:12px;margin:8px 0">
-    <select id="regType" style="width:100%;padding:12px;margin:8px 0">
-      <option>Matric Number</option>
-      <option>JAMB Number</option>
-    </select>
-  </div>
-
-  <input id="regNumber" placeholder="Matric/JAMB Registration Number" style="width:100%;padding:12px;margin:8px 0">
-  <input id="password" type="password" placeholder="Password (at least 6 characters)" style="width:100%;padding:12px;margin:8px 0">
-
-  <button id="authButton" onclick="registerStudent()" style="width:100%;margin-top:12px">Create Account</button>
-
-  <p id="authMessage" style="margin-top:12px"></p>
-
-  <p style="text-align:center;margin-top:15px">
-    <span id="switchText">Already registered?</span>
-    <button onclick="switchAuth()" style="background:#173b72;color:white;padding:8px 12px">Login / Register</button>
-  </p>
-</section>
+  <section id="student-auth" style="max-width:400px;margin:30px auto;padding:20px;background:white;border-radius:12px;box-shadow:0 2px 12px #ccc;font-family:Arial">
+    <h2 id="auth-title">Student Registration</h2>
+    <input id="full-name" placeholder="Full Name" style="width:100%;padding:12px;margin:8px 0;box-sizing:border-box">
+    <input id="student-email" type="email" placeholder="Email Address" style="width:100%;padding:12px;margin:8px 0;box-sizing:border-box">
+    <input id="student-password" type="password" placeholder="Password" style="width:100%;padding:12px;margin:8px 0;box-sizing:border-box">
+    <button id="auth-submit" style="width:100%;padding:13px;background:#0759c7;color:white;border:0;border-radius:6px">Register</button>
+    <p id="auth-message"></p>
+    <p id="auth-switch" style="cursor:pointer;color:#0759c7">Already registered? Login</p>
+  </section>
 `);
 
 let registerMode = true;
 
-function switchAuth() {
+const title = document.getElementById("auth-title");
+const nameInput = document.getElementById("full-name");
+const emailInput = document.getElementById("student-email");
+const passwordInput = document.getElementById("student-password");
+const submitButton = document.getElementById("auth-submit");
+const message = document.getElementById("auth-message");
+const switchButton = document.getElementById("auth-switch");
+
+switchButton.onclick = () => {
   registerMode = !registerMode;
-  document.getElementById("authTitle").textContent =
-    registerMode ? "Student Registration" : "Student Login";
-  document.getElementById("registerFields").style.display =
-    registerMode ? "block" : "none";
-  document.getElementById("authButton").textContent =
-    registerMode ? "Create Account" : "Login";
-  document.getElementById("authButton").onclick =
-    registerMode ? registerStudent : loginStudent;
-  document.getElementById("switchText").textContent =
-    registerMode ? "Already registered?" : "New student?";
-}
+  title.textContent = registerMode ? "Student Registration" : "Student Login";
+  nameInput.style.display = registerMode ? "block" : "none";
+  submitButton.textContent = registerMode ? "Register" : "Login";
+  switchButton.textContent = registerMode
+    ? "Already registered? Login"
+    : "New student? Register";
+  message.textContent = "";
+};
 
-async function registerStudent() {
-  const name = document.getElementById("fullName").value.trim();
-  const type = document.getElementById("regType").value;
-  const number = document.getElementById("regNumber").value.trim();
-  const password = document.getElementById("password").value;
-  const message = document.getElementById("authMessage");
+submitButton.onclick = async () => {
+  const name = nameInput.value.trim();
+  const email = emailInput.value.trim();
+  const password = passwordInput.value;
 
-  if (!name || !number || password.length < 6) {
-    message.textContent = "Enter your name, registration number and a password of at least 6 characters.";
+  if (!email || !password || (registerMode && !name)) {
+    message.textContent = "Please fill in all required fields.";
     return;
   }
 
-  message.textContent = "Creating your account...";
+  submitButton.disabled = true;
+  message.textContent = "Please wait...";
 
-  const email = studentEmail(type, number);
+  try {
+    if (registerMode) {
+      const { data, error } = await supabaseClient.auth.signUp({
+        email,
+        password,
+        options: {
+          data: { full_name: name }
+        }
+      });
 
-  const { data, error } = await supabaseClient.auth.signUp({
-    email,
-    password
-  });
+      if (error) throw error;
 
-  if (error) {
-    message.textContent = error.message;
-    return;
+      message.textContent = data.session
+        ? "Registration successful!"
+        : "Registration received. Check your email to confirm your account.";
+    } else {
+      const { error } = await supabaseClient.auth.signInWithPassword({
+        email,
+        password
+      });
+
+      if (error) throw error;
+
+      message.textContent = "Login successful! Welcome.";
+    }
+  } catch (error) {
+    message.textContent = error.message || "Something went wrong.";
+  } finally {
+    submitButton.disabled = false;
   }
-
-  if (!data.session) {
-    message.textContent =
-      "Registration received. Email confirmation must be disabled for this username-based setup. Contact the portal administrator.";
-    return;
-  }
-
-  const { error: profileError } = await supabaseClient
-    .from("students")
-    .insert({
-      id: data.user.id,
-      full_name: name,
-      registration_type: type,
-      registration_number: number
-    });
-
-  if (profileError) {
-    message.textContent = "Account created, but profile setup failed: " + profileError.message;
-    return;
-  }
-
-  message.textContent = "Account created successfully! You can now log in.";
-  switchAuth();
-}
-
-async function loginStudent() {
-  const type = document.getElementById("regType").value;
-  const number = document.getElementById("regNumber").value.trim();
-  const password = document.getElementById("password").value;
-  const message = document.getElementById("authMessage");
-
-  if (!number || !password) {
-    message.textContent = "Enter your registration number and password.";
-    return;
-  }
-
-  message.textContent = "Logging in...";
-
-  const { error } = await supabaseClient.auth.signInWithPassword({
-    email: studentEmail(type, number),
-    password
-  });
-
-  message.textContent = error
-    ? error.message
-    : "Login successful! Welcome to AD Student CBT Portal.";
-}
+};

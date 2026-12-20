@@ -52,6 +52,7 @@
     ["Which set contains all the leaf characters specifically included in the observation table?",["Length, width, colour, shape/size, margin and venation","Root depth, flower scent, fruit mass and seed number","Stem height, bark thickness, root colour and habitat","Leaf age, soil pH, rainfall and temperature"],0],
     ["The leaf observation activity asks students to identify two leaves similar in at least one character. What is the main classification-related skill being practised?",["Recognising shared characteristics among samples","Proving that all leaves are identical","Determining the evolutionary age of each plant","Identifying the kingdom from leaf colour alone"],0],
     ["Which statement best integrates the lecture's discussion of diversity and classification?",["The variety of organisms makes systematic grouping by similarities and differences useful for studying the living world","Diversity means organisms cannot be compared","Classification removes the differences that exist in nature","Organisms should be named individually before any shared features are considered"],0]
+    ["In the hierarchy diagram, which label occupies the broadest position above domain?",["Kingdom","Life","Phylum","Species"],1],
   ];
   courseBanks["BIO 101"] = advancedBIO101.map(([q, o, a]) => ({ q, o, a }));
 })();

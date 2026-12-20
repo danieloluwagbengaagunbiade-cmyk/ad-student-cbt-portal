@@ -20,6 +20,6 @@
     return out;
   }
   Object.keys(source).forEach(course => {
-    if (window.courseBanks) courseBanks[course] = makeBank(source[course]);
+    if (typeof courseBanks !== 'undefined') courseBanks[course] = makeBank(source[course]);
   });
 })();

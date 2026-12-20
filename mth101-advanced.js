@@ -32,6 +32,26 @@
     ["Which condition is used in the base case for xⁿ−yⁿ having x−y as a factor?",["n=1, giving x−y itself","n=0, giving x+y","n=2, giving x²+y²","x=y"],0],
     ["Which statement about mathematical induction is logically correct?",["The induction hypothesis is assumed temporarily for an arbitrary positive integer k","The induction hypothesis is the final conclusion and needs no proof","The inductive step replaces the base case","Checking several examples proves a statement for all positive integers"],0],
     ["A student proves P(k) implies P(k+2) but verifies only P(1). What is missing to establish the result for all positive integers?",["A base case for the other parity, such as P(2)","A proof that k is negative","A second induction hypothesis for real numbers","Nothing; P(1) alone covers every integer"],0]
+    ["Which formula gives the sum 1²+2²+...+n² as presented in the notes?",["n(n+1)(2n+1)/6","n(n+1)/2","n²(n+1)²/4","n(n+1)(n+2)/6"],0],
+    ["If k=3, what is the value of 1²+2²+3² according to the sum-of-squares formula?",["14","9","12","18"],0],
+    ["In an induction proof, the phrase 'assume n=k' means:",["Assume the statement is true for an arbitrary positive integer k","Assume k is equal to zero","Assume the statement is false for k","Assume the result only for k=1"],0],
+    ["What must be demonstrated after assuming P(k) in a standard induction proof?",["P(k+1)","P(k−1) only","P(1) again","P(n) for every real n"],0],
+    ["For the identity (ab)ⁿ=aⁿbⁿ, what is the value of the exponent on b after multiplying bⁿ by b?",["n+1","n−1","2n","n"],0],
+    ["Simplify (p³q²)⁴ using the product power rule.",["p¹²q⁸","p⁷q⁶","p¹²q²","p³q⁸"],0],
+    ["If the sum of the first n odd numbers is n², what is the sum of the first 8 odd numbers?",["64","32","16","81"],0],
+    ["Which sequence lists the first four odd positive integers correctly?",["1, 3, 5, 7","1, 2, 3, 4","2, 4, 6, 8","3, 5, 7, 9"],0],
+    ["For the odd-number sum, replacing n by k+1 in the general term 2n−1 gives:",["2k+1","2k−1","2k+2","2k+3"],0],
+    ["Which equality verifies that adding the next odd number produces the next square?",["k²+(2k+1)=(k+1)²","k²+(2k−1)=(k+1)²","k²+2k=(k+1)²","k²+1=(k+1)²"],0],
+    ["Evaluate the stated formula for Σr²(r+1) when n=2.",["14","10","12","16"],0],
+    ["In the expression r²(r+1), what is the value of the summand when r=2?",["12","8","6","4"],0],
+    ["Which pair of consecutive integers appears as factors in the numerator of the formula for Σr²(r+1)?",["n and n+1","n and n+2","n+1 and n+3","n−1 and n"],0],
+    ["What is the coefficient denominator in the formula n(n+1)(n+2)(3n+1)/12?",["12","6","4","3"],0],
+    ["A proof shows 8ⁿ−7n+6=7m for an integer m. Which property is being used?",["Definition of divisibility","Commutative law only","Pythagoras' theorem","Quadratic formula"],0],
+    ["When n is replaced by k+1 in 8ⁿ−7n+6, which expression results?",["8ᵏ⁺¹−7(k+1)+6","8ᵏ−7(k+1)+6","8ᵏ⁺¹−7k+6","8ᵏ⁺¹−7(k−1)+6"],0],
+    ["Which simplified expression is divisible by 7 in the induction step for 8ⁿ−7n+6?",["56m+49k−49","56m+49k−48","56m+7k−49","8m+49k−49"],0],
+    ["If x−y is a factor of xᵏ−yᵏ, then xᵏ−yᵏ can be written as:",["(x−y)Q for some expression Q","(x+y)Q only","xQ+y","(xy)Q"],0],
+    ["Which expression is the difference of two consecutive powers in the factorisation induction step?",["xᵏ⁺¹−yᵏ⁺¹","xᵏ⁺¹+yᵏ⁺¹","xᵏ−yᵏ⁺¹","xᵏ⁺¹−yᵏ"],0],
+    ["For x=5, y=2 and n=3, the factor x−y in xⁿ−yⁿ has value:",["3","7","8","27"],0]
   ];
   courseBanks["MTH 101"] = advancedMTH101.map(([q,o,a]) => ({q,o,a}));
 })();
